@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071630">
+  <meta name="description" content="Kosisoft is building a new chapter in software, intelligent systems and technology.">
+  <title>Kosisoft — Technology. Reimagined.</title>
+  <link rel="icon" type="image/png" href="assets/maple-mark.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy: #071630;
+      --cream: #f5efd9;
+      --muted: #aab8cc;
+      --red: #f04438;
+      --line: rgba(169, 190, 219, .14);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--navy); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 57% 48%, rgba(90, 39, 46, .20), transparent 38%),
+        linear-gradient(rgba(80, 112, 155, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(80, 112, 155, .045) 1px, transparent 1px),
+        var(--navy);
+      background-size: auto, 54px 54px, 54px 54px, auto;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+    .page {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100svh;
+      isolation: isolate;
+    }
+    .header {
+      width: min(1240px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 26px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 3;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: .075em;
+    }
+    .brand img { width: 42px; height: 42px; object-fit: contain; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: #d4ddeb;
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .status::before {
+      content: "";
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 14px rgba(240, 68, 56, .65);
+    }
+    main {
+      width: min(1240px, calc(100% - 64px));
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      position: relative;
+      min-height: 650px;
+      padding: 28px 0 68px;
+    }
+    .copy {
+      position: relative;
+      z-index: 2;
+      width: min(52%, 650px);
+      padding: 0 12px 10px 0;
+      text-align: center;
+    }
+    .main-mark {
+      display: block;
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      margin: 0 auto 25px;
+      filter: drop-shadow(0 0 22px rgba(239, 54, 42, .22));
+      animation: leafFloat 6s ease-in-out infinite;
+    }
+    .eyebrow {
+      margin: 0 0 28px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      color: var(--cream);
+      font-size: clamp(48px, 5.1vw, 78px);
+      line-height: 1.03;
+      letter-spacing: -.055em;
+      font-weight: 800;
+    }
+    h1 span { display: block; color: var(--red); }
+    .description {
+      max-width: 570px;
+      margin: 28px auto 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+      font-weight: 400;
+    }
+    .divider {
+      width: 70px;
+      height: 2px;
+      margin: 38px auto 28px;
+      background: var(--red);
+      box-shadow: 0 0 15px rgba(240, 68, 56, .35);
+    }
+    .coming {
+      margin: 0;
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .artwork {
+      position: absolute;
+      z-index: 1;
+      right: 0;
+      bottom: 0;
+      width: 48%;
+      height: 94%;
+      object-fit: contain;
+      object-position: right bottom;
+      pointer-events: none;
+      user-select: none;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 10%, #000 23%);
+    }
+    footer {
+      width: min(1400px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 25px 18px 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #8293ad;
+      font-size: 11px;
+      position: relative;
+      z-index: 2;
+    }
+    footer strong {
+      color: var(--cream);
+      letter-spacing: .17em;
+      font-size: 11px;
+    }
+    @keyframes leafFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @media (min-width: 1500px) {
+      main { min-height: 710px; }
+      .artwork { width: 49%; }
+    }
+    @media (max-width: 900px) {
+      .header, main { width: min(100% - 44px, 720px); }
+      main { min-height: 760px; align-items: flex-start; padding-top: 58px; }
+      .copy { width: 100%; padding: 0; }
+      .main-mark { width: 78px; height: 78px; margin-bottom: 18px; }
+      .eyebrow { margin-bottom: 20px; }
+      h1 { font-size: clamp(48px, 9vw, 70px); }
+      .description { max-width: 520px; margin-top: 20px; }
+      .divider { margin-top: 24px; margin-bottom: 18px; }
+      .artwork {
+        width: min(680px, 100%);
+        height: 48%;
+        right: 50%;
+        transform: translateX(50%);
+        object-position: center bottom;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 18%);
+      }
+      footer { width: calc(100% - 44px); }
+    }
+    @media (max-width: 520px) {
+      .header { padding: 20px 0; }
+      .brand { font-size: 19px; gap: 8px; }
+      .brand img { width: 34px; height: 34px; }
+      .status { font-size: 9px; letter-spacing: .12em; gap: 7px; }
+      main { min-height: 720px; padding-top: 44px; }
+      .main-mark { width: 68px; height: 68px; }
+      .eyebrow { font-size: 9px; letter-spacing: .25em; }
+      h1 { font-size: clamp(42px, 11vw, 58px); }
+      .description { font-size: 13px; line-height: 1.75; }
+      .coming { font-size: 10px; letter-spacing: .16em; }
+      .artwork { height: 43%; width: 115%; }
+      footer { padding: 18px 0 22px; font-size: 9px; }
+      footer strong { font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behaviour: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <a class="brand" href="#" aria-label="Kosisoft home">
+        <img src="assets/maple-mark.png" alt="">
+        <span>KOSISOFT</span>
+      </a>
+      <div class="status">In development</div>
+    </header>
+
+    <main>
+      <section class="copy" aria-labelledby="hero-title">
+        <img class="main-mark" src="assets/maple-mark.png" alt="Kosisoft red maple leaf">
+        <p class="eyebrow">A new chapter in technology</p>
+        <h1 id="hero-title">Technology.<span>Reimagined.</span></h1>
+        <p class="description">
+          We’re building something new. A new journey in software, intelligent systems
+          and technology is about to begin.
+        </p>
+        <div class="divider" aria-hidden="true"></div>
+        <p class="coming">Something new is coming.</p>
+      </section>
+      <img class="artwork" src="assets/robot-helping-elderly.webp"
+           alt="A friendly robot helping an elderly man to stand">
+    </main>
+
+    <footer>
+      <strong>KOSISOFT</strong>
+      <span>© 2026 Kosisoft. All rights reserved.</span>
+    </footer>
+  </div>
+</body>
+</html>
